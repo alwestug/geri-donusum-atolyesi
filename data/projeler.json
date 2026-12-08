@@ -1,0 +1,192 @@
+[
+  {
+    "kimlik": "pet-saksi",
+    "ad": "PET Şişeden Saksı",
+    "tur": "PET Şişe",
+    "zorluk": "Kolay",
+    "sure_dk": 10,
+    "atik_tasarrufu_g": 25,
+    "araclar": ["Maket bıçağı", "Makas", "Saksı toprağı", "Fide veya tohum"],
+    "adimlar": [
+      "Şişenin etiketini sök ve içini iyice yıka.",
+      "Şişenin üstteki 1/3'lük kısmını düz bir çizgi boyunca kes.",
+      "Kesilen kenarları makasla yuvarlat, böylece el kesmez.",
+      "Alt parçanın dibine 3-4 drenaj deliği aç.",
+      "Alt parçayı toprakla doldur ve fideni dik.",
+      "Üst parçayı ters çevirip altına tabak olarak kullan."
+    ]
+  },
+  {
+    "kimlik": "pet-kalemlik",
+    "ad": "PET Şişeden Kalemlik",
+    "tur": "PET Şişe",
+    "zorluk": "Kolay",
+    "sure_dk": 8,
+    "atik_tasarrufu_g": 22,
+    "araclar": ["Maket bıçağı", "Makas", "Zımpara", "Renkli bant veya boya"],
+    "adimlar": [
+      "Şişeyi yıka ve kurula.",
+      "Alt kısmı 8-10 cm yükseklikten kes.",
+      "Kesilen kenarı zımpara ile düzleştir.",
+      "İstersen renkli bantla ya da akrilik boya ile süsle.",
+      "Kalem ve makaslarını içine yerleştir."
+    ]
+  },
+  {
+    "kimlik": "pet-kus-yemligi",
+    "ad": "PET Şişeden Kuş Yemliği",
+    "tur": "PET Şişe",
+    "zorluk": "Orta",
+    "sure_dk": 20,
+    "atik_tasarrufu_g": 30,
+    "araclar": ["Maket bıçağı", "Makas", "İnce tel veya ip", "Kuş yemi"],
+    "adimlar": [
+      "Şişenin yan yüzeyine iki küçük delik aç.",
+      "Açılan deliklerin 2 cm altına, yem dökülecek geniş bir oyuk kes.",
+      "Şişenin kapağına küçük bir delik açıp ip geçir.",
+      "Şişeyi yemle doldur ve kapağı sıkıca kapat.",
+      "İpi dal veya balkon demirine bağla, kuşların uçuş yoluna as."
+    ]
+  },
+  {
+    "kimlik": "pet-damla-sulama",
+    "ad": "PET Şişeden Damla Sulama",
+    "tur": "PET Şişe",
+    "zorluk": "Kolay",
+    "sure_dk": 5,
+    "atik_tasarrufu_g": 25,
+    "araclar": ["İğne veya çivi", "Su"],
+    "adimlar": [
+      "Şişeyi temiz su ile doldur.",
+      "Kapağa bir iğne ile 2-3 küçük delik aç.",
+      "Şişeyi kapağı toprağa gömülü olacak şekilde ters yerleştir.",
+      "Su, deliklerden yavaşça toprağa sızacak ve bitkiyi 2-3 gün idare edecektir."
+    ]
+  },
+  {
+    "kimlik": "damacana-cop-kovasi",
+    "ad": "Damacanadan Çöp Kovası",
+    "tur": "Damacana",
+    "zorluk": "Orta",
+    "sure_dk": 25,
+    "atik_tasarrufu_g": 200,
+    "araclar": ["Maket bıçağı", "Zımpara", "Poşet", "İsteğe bağlı boya"],
+    "adimlar": [
+      "Damacanayı yıka ve kurula.",
+      "Ağız kısmının hemen altından, düzgün bir çizgi takip ederek üst kısmı kes.",
+      "Kesilen kenarı zımpara ile pürüzsüz hale getir.",
+      "İçine çöp poşeti geçir ve kenardan dışa doğru katla.",
+      "İstersen dış yüzeyini boyayarak kişiselleştir."
+    ]
+  },
+  {
+    "kimlik": "damacana-kumbara",
+    "ad": "Damacanadan Geri Dönüşüm Kumbarası",
+    "tur": "Damacana",
+    "zorluk": "Kolay",
+    "sure_dk": 15,
+    "atik_tasarrufu_g": 150,
+    "araclar": ["Maket bıçağı", "Silikon tabancası", "Renkli kağıt"],
+    "adimlar": [
+      "Damacanayı yıka ve tamamen kurula.",
+      "Yan yüzeyine bozuk para büyüklüğünde bir delik aç.",
+      "Kapağı çıkarıp yerine renkli kağıtla süslenmiş bir kapak yap.",
+      "Dış yüzeyini kağıt veya boya ile kapla.",
+      "Kumbaranı doldur: biriktirdiğin para ile yeni bir geri dönüşüm projesi malzemesi al."
+    ]
+  },
+  {
+    "kimlik": "cam-baharatlik",
+    "ad": "Cam Kavanozdan Baharatlık",
+    "tur": "Cam Kavanoz",
+    "zorluk": "Kolay",
+    "sure_dk": 10,
+    "atik_tasarrufu_g": 300,
+    "araclar": ["Kavanoz kapağı", "Çivi ve çekiç", "Etiket"],
+    "adimlar": [
+      "Kavanozu ve kapağını sıcak sabunlu suyla yıka, kurula.",
+      "Metal kapağa çivi ile 8-10 küçük delik aç.",
+      "Kavanozu baharatla doldur, kapağı sıkıca kapat.",
+      "Üzerine baharatın adını yazdığın bir etiket yapıştır."
+    ]
+  },
+  {
+    "kimlik": "cam-mumluk",
+    "ad": "Cam Kavanozdan Mumluk",
+    "tur": "Cam Kavanoz",
+    "zorluk": "Kolay",
+    "sure_dk": 20,
+    "atik_tasarrufu_g": 280,
+    "araclar": ["Mum veya mum artığı", "Fitil", "Su banyosu tenceresi"],
+    "adimlar": [
+      "Kavanozu temizle ve tamamen kurula.",
+      "Mumları benmari usulü erit.",
+      "Fitili kavanozun ortasına yerleştirip bir çubuğa bağla.",
+      "Eriyen mumu kavanoza dök ve soğumaya bırak.",
+      "Fitili 1 cm kalacak şekilde kesip mumu yak."
+    ]
+  },
+  {
+    "kimlik": "teneke-kalemlik",
+    "ad": "Teneke Kutudan Kalemlik",
+    "tur": "Teneke Kutu",
+    "zorluk": "Orta",
+    "sure_dk": 15,
+    "atik_tasarrufu_g": 50,
+    "araclar": ["Zımpara", "Boya", "Kalın eldiven", "Karton"],
+    "adimlar": [
+      "Kutunun kapağını aç ve içini iyice yıka.",
+      "Keskin kenarları zımpara ile düzleştir (eldiven giy).",
+      "Kutuyu boya ve tamamen kurumasını bekle.",
+      "İstersen karton ile bölmeler yaparak kalem ve makas bölmesi oluştur."
+    ]
+  },
+  {
+    "kimlik": "lastik-saksi",
+    "ad": "Eski Lastikten Bahçe Saksısı",
+    "tur": "Lastik",
+    "zorluk": "Orta",
+    "sure_dk": 40,
+    "atik_tasarrufu_g": 7000,
+    "araclar": ["Matkap", "Toprak", "Kürek", "Boya"],
+    "adimlar": [
+      "Lastiği temizle ve kurula.",
+      "Alt kısmına matkapla drenaj delikleri aç.",
+      "Lastiği iki kat boya ile boya, her kat arasında kurumasını bekle.",
+      "İçine toprak doldur ve mevsimlik çiçek veya sebze dik.",
+      "Yan yana birkaç lastik koyarak küçük bir bahçe oluşturabilirsin."
+    ]
+  },
+  {
+    "kimlik": "bidon-posetlik",
+    "ad": "5 Litre Bidondan Poşetlik",
+    "tur": "Plastik Bidon",
+    "zorluk": "Kolay",
+    "sure_dk": 15,
+    "atik_tasarrufu_g": 90,
+    "araclar": ["Maket bıçağı", "Zımpara", "Vida veya çift taraflı bant"],
+    "adimlar": [
+      "Bidonu yıka ve kurula.",
+      "Üst kısmını kesip geniş bir ağız oluştur.",
+      "Kenarları zımpara ile düzleştir.",
+      "Arka yüzeyine delik açıp mutfak dolabına veya duvara monte et.",
+      "Market poşetlerini içine sıkıştırarak sakla, alttan tek tek çek."
+    ]
+  },
+  {
+    "kimlik": "gazete-saksi",
+    "ad": "Gazeteden Kağıt Saksı",
+    "tur": "Kağıt",
+    "zorluk": "Kolay",
+    "sure_dk": 5,
+    "atik_tasarrufu_g": 15,
+    "araclar": ["Gazete veya dergi sayfası", "Makas", "Toprak"],
+    "adimlar": [
+      "Gazete sayfasını kare olacak şekilde kes.",
+      "Kareyi ortadan katla ve köşeleri içe doğru kıvır.",
+      "Kenarları birbirine geçirerek küçük bir kase oluştur.",
+      "İçine toprak koy ve tohum ek.",
+      "Fide büyüyünce kağıt saksı ile birlikte toprağa göm; kağıt doğada çözünür."
+    ]
+  }
+]
