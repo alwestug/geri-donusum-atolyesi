@@ -5,7 +5,7 @@ from tkinter import messagebox, ttk
 
 from src.analiz import (TUMU, gram_to_kg, istatistik, proje_filtrele,
                         turleri_listele)
-from src.modeller import Kayit
+from src.modeller import Atik, Kayit
 from src.veri_islemleri import kayit_ekle, kayitlari_temizle
 
 
@@ -63,9 +63,14 @@ class Uygulama(tk.Tk):
                   f"Toplam atık tasarrufu: {gram_to_kg(ozet['tasarruf_g'])}")
         )
 
-    def kayit_yap(self, proje):
-        """Seçilen projeyi 'yaptım' olarak kaydeder ve sekmeleri yeniler."""
-        kayit = Kayit(proje.ad, proje.tur, 1, proje.atik_tasarrufu_g)
+    def kayit_yap(self, proje, adet=1):
+        """Seçilen projeyi, girilen adetle 'yaptım' olarak kaydeder."""
+        try:
+            atik = Atik(proje.tur, adet)
+        except ValueError as hata:
+            messagebox.showwarning("Geçersiz adet", str(hata))
+            return
+        kayit = Kayit(proje.ad, atik.tur, atik.adet, proje.atik_tasarrufu_g)
         if not kayit_ekle(kayit):
             messagebox.showerror("Kayıt hatası", "Kayıt dosyasına yazılamadı.")
             return
@@ -74,8 +79,8 @@ class Uygulama(tk.Tk):
         self.durum_guncelle()
         messagebox.showinfo(
             "Kaydedildi",
-            f"'{proje.ad}' yapılanlar listene eklendi.\n"
-            f"Tahmini atık tasarrufu: {proje.atik_tasarrufu_g} g")
+            f"'{proje.ad}' ({kayit.adet} adet) listene eklendi.\n"
+            f"Tahmini atık tasarrufu: {kayit.toplam_tasarruf_g()} g")
 
 
 class ProjelerSekmesi(ttk.Frame):
@@ -149,11 +154,16 @@ class ProjelerSekmesi(ttk.Frame):
         self.detay.grid(row=1, column=0, sticky="nsew")
         self.detay.config(state="disabled")
 
+        alt = ttk.Frame(detay)
+        alt.grid(row=2, column=0, sticky="e", pady=(8, 0))
+        ttk.Label(alt, text="Adet:").pack(side="left", padx=(0, 4))
+        self.adet_kutusu = ttk.Spinbox(alt, from_=1, to=99, width=4)
+        self.adet_kutusu.set(1)
+        self.adet_kutusu.pack(side="left", padx=(0, 10))
         self.kaydet_dugmesi = ttk.Button(
-            detay, text="✔ Yaptım, Kaydet", state="disabled",
+            alt, text="✔ Yaptım, Kaydet", state="disabled",
             command=self._kaydet)
-        self.kaydet_dugmesi.grid(row=2, column=0, sticky="e", pady=(8, 0))
-
+        self.kaydet_dugmesi.pack(side="left")
     def _listeyi_doldur(self, projeler=None):
         """Tabloyu verilen proje listesiyle yeniler."""
         projeler = projeler if projeler is not None else self.ana.projeler
@@ -229,9 +239,16 @@ class ProjelerSekmesi(ttk.Frame):
         self.detay.config(state="disabled")
 
     def _kaydet(self):
-        """Seçili projeyi ana pencereye kaydettirir."""
-        if self.secili_proje is not None:
-            self.ana.kayit_yap(self.secili_proje)
+        """Seçili projeyi, girilen adetle kaydettirir."""
+        if self.secili_proje is None:
+            return
+        try:
+            adet = int(self.adet_kutusu.get())
+        except ValueError:
+            messagebox.showwarning("Geçersiz adet", "Adet bir sayı olmalıdır.")
+            return
+        self.ana.kayit_yap(self.secili_proje, adet)
+        self.adet_kutusu.set(1)
 
 
 class KayitlarSekmesi(ttk.Frame):
