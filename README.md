@@ -87,7 +87,7 @@ modülün satır satır açıklaması rapor ve sunumda yapılmaktadır.
 
 ## Ekran görüntüsü
 
-`docs/ekran-goruntusu.png` (uygulama çalışırken eklenecek).
+![Projeler ekranı](docs/ekran-goruntusu.png)
 
 ## GitHub
 

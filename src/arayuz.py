@@ -122,8 +122,8 @@ class ProjelerSekmesi(ttk.Frame):
             govde, columns=("ad", "tur", "zorluk"), show="headings",
             selectmode="browse")
         for kolon, baslik, genislik in (
-                ("ad", "Proje", 190), ("tur", "Atık türü", 110),
-                ("zorluk", "Zorluk", 70)):
+                ("ad", "Proje", 165), ("tur", "Atık türü", 95),
+                ("zorluk", "Zorluk", 75)):
             self.tablo.heading(kolon, text=baslik)
             self.tablo.column(kolon, width=genislik, anchor="w")
         self.tablo.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
