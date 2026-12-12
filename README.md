@@ -1,0 +1,94 @@
+# Geri Dönüşüm Atölyesi
+
+Evdeki atıkları (PET şişe, damacana, cam kavanoz, teneke kutu, lastik, plastik
+bidon, kağıt) **yeni bir eşyaya dönüştürmenin adım adım rehberi**.
+
+## Problem
+
+İnsanlar ellerindeki ambalaj ve atıkları çöp olarak görüp atıyor. Oysa bir PET
+şişe yarıya kesilip saksıya, bir damacana çöp kovasına, eski bir lastik bahçe
+saksısına dönüşebilir. Bilgi dağınık olduğu için insanlar ne yapacaklarını
+bilmiyor ve atıklar çöpe gidiyor.
+
+## Çözüm
+
+Program, seçilen atık türüne göre **evde yapılabilir projeler** önerir; her
+projenin gerekli araçlarını, yapım adımlarını, süresini ve tahmini atık
+tasarrufunu gösterir. Kullanıcı bir projeyi yaptığında tek düğmeyle kaydeder;
+program toplam tasarrufu kilogram cinsinden raporlar.
+
+- Girdi: atık türü seçimi + anahtar kelime araması
+- Çıktı: proje listesi, adım adım yapım rehberi, kalıcı kayıt dosyası, özet
+  istatistik
+
+## Özellikler
+
+- 12 hazır geri dönüşüm projesi (JSON veri dosyasında, koda gömülü değil)
+- Atık türüne göre filtreleme ve anahtar kelimeyle arama
+- Zorluk ve süreye göre sıralı öneri
+- "Yaptım" kayıtları (`data/kayitlar.json`) ve toplam tasarruf hesabı
+- Hatalı girdi ve bozuk dosyada çökmeyen `try/except` yönetimi
+- Türkçe, tek tıkla açılan tkinter masaüstü arayüzü
+
+## Kurulum
+
+Python 3.10+ (tkinter dahil) yeterlidir. **Harici kütüphane yoktur.**
+
+```bash
+git clone https://github.com/alwestug/geri-donusum-atolyesi.git
+cd geri-donusum-atolyesi
+python main.py
+```
+
+Windows'ta `Calistir.bat` dosyasına çift tıklamak da yeterlidir.
+
+## Klasör yapısı
+
+```
+geri-donusum-atolyesi/
+├── main.py                  # Programın başlangıç noktası
+├── Calistir.bat             # Windows'ta çift tıkla çalıştır
+├── src/
+│   ├── modeller.py          # Proje, Atik, Kayit sınıfları
+│   ├── veri_islemleri.py    # JSON okuma/yazma ve doğrulama
+│   ├── analiz.py            # Filtreleme, arama, istatistik
+│   └── arayuz.py            # Tkinter arayüzü
+├── data/
+│   ├── projeler.json        # 12 geri dönüşüm projesi
+│   └── kayitlar.json        # Kullanıcının "yaptım" kayıtları
+├── docs/
+│   └── diyagramlar.md       # Akış ve UML sınıf diyagramları (Mermaid)
+└── requirements.txt
+```
+
+## Modüller ve görev dağılımı
+
+Tek kişilik proje olduğu için tüm modüllerin sorumluluğu proje sahibindedir.
+
+| Modül | Sorumluluk | Kullanılan yapılar |
+| --- | --- | --- |
+| `main.py` | Başlangıç noktası, veri yükleme, hata mesajları | fonksiyon, `if __name__`, `sys.exit` |
+| `modeller.py` | `Proje`, `Atik`, `Kayit` sınıfları | sınıf, `@classmethod`, `__str__`, `datetime` |
+| `veri_islemleri.py` | JSON okuma/yazma, doğrulama | `json`, `pathlib`, `try/except` |
+| `analiz.py` | Filtreleme, arama, istatistik | fonksiyon, `sorted`, liste/sözlük |
+| `arayuz.py` | Masaüstü arayüzü | `tkinter`, `ttk`, olay bağlama |
+
+## Teknolojiler
+
+- Python 3.14, yalnızca standart kütüphane: `tkinter`, `json`, `pathlib`,
+  `datetime`
+- Git / GitHub (sürüm kontrolü)
+- Diyagramlar: Mermaid (`docs/diyagramlar.md`)
+
+## Yapay zekâ kullanımı
+
+Proje iskeleti ve kod yazımında yapay zekâ asistanından destek alındı; her
+modülün satır satır açıklaması rapor ve sunumda yapılmaktadır.
+
+## Ekran görüntüsü
+
+`docs/ekran-goruntusu.png` (uygulama çalışırken eklenecek).
+
+## GitHub
+
+https://github.com/alwestug/geri-donusum-atolyesi
