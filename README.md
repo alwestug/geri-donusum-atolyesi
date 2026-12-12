@@ -85,6 +85,10 @@ Tek kişilik proje olduğu için tüm modüllerin sorumluluğu proje sahibindedi
 Proje iskeleti ve kod yazımında yapay zekâ asistanından destek alındı; her
 modülün satır satır açıklaması rapor ve sunumda yapılmaktadır.
 
+## Rapor
+
+5 sayfalık rapor PDF'i: [`docs/rapor.pdf`](docs/rapor.pdf) (4 sayfa, diyagramlar dahil)
+
 ## Ekran görüntüsü
 
 ![Projeler ekranı](docs/ekran-goruntusu.png)
