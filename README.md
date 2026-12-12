@@ -42,6 +42,19 @@ python main.py
 
 Windows'ta `Calistir.bat` dosyasına çift tıklamak da yeterlidir.
 
+## Sorun giderme
+
+- **`python : Python bulunamadı`** → Windows'un mağaza kısayolu bozuk olabilir.
+  Bu bilgisayarda gerçek Python yolu `%LOCALAPPDATA%\Python\pythoncore-3.14-64`
+  olup PATH'e eklendi. Yeni bir terminal açıp tekrar deneyin.
+- **VS Code'da F5 / Run çalışmıyor** → `Ctrl+Shift+P` → `Python: Select
+  Interpreter` → `...\pythoncore-3.14-64\python.exe` seçin. (`.vscode/launch.json`
+  hazır gelir.)
+- **Uygulama hiç açılmıyor** → Masaüstündeki `1 - Geri Donusum Uygulamasi`
+  kısayolunu kullanın; hata varsa konsol penceresi açık kalır.
+- **`projeler.json` bozuk** → uygulama açılışta uyarı verir; **Verileri Yenile**
+  hangi satırda hata olduğunu söyler. `Ctrl+Z` ile geri alabilirsiniz.
+
 ## Klasör yapısı
 
 ```
