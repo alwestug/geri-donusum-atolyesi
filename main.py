@@ -20,7 +20,11 @@ def main():
         return 1
 
     if not projeler:
-        print("HATA: data/projeler.json boş veya bulunamadı.")
+        from tkinter import messagebox
+        messagebox.showerror(
+            "Veri hatası",
+            "data/projeler.json bulunamadı, boş veya geçersiz.\n\n"
+            "Dosyayı VS Code'da açıp kırmızı altı çizili satırı düzeltin.")
         return 1
 
     Uygulama(projeler, kayitlar).mainloop()

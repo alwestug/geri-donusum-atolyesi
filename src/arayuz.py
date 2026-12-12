@@ -6,7 +6,8 @@ from tkinter import messagebox, ttk
 from src.analiz import (TUMU, gram_to_kg, istatistik, proje_filtrele,
                         turleri_listele)
 from src.modeller import Atik, Kayit
-from src.veri_islemleri import kayit_ekle, kayitlari_temizle
+from src.veri_islemleri import (kayit_ekle, kayitlari_temizle,
+                                projeleri_yukle)
 
 
 class Uygulama(tk.Tk):
@@ -114,6 +115,8 @@ class ProjelerSekmesi(ttk.Frame):
         ttk.Button(filtre, text="Ara", command=self._filtrele).pack(side="left")
         ttk.Button(filtre, text="Temizle",
                    command=self._temizle).pack(side="left", padx=6)
+        ttk.Button(filtre, text="Verileri Yenile",
+                   command=self._verileri_yenile).pack(side="left")
 
     def _liste_alani(self):
         """Solda sonuç tablosu, sağda detay paneli oluşturur."""
@@ -188,6 +191,28 @@ class ProjelerSekmesi(ttk.Frame):
         self.tur_kutusu.set(TUMU)
         self.arama.delete(0, "end")
         self._listeyi_doldur()
+
+    def _verileri_yenile(self):
+        """projeler.json dosyasını yeniden okur (dışarıdan yapılan değişiklikler)."""
+        try:
+            yeni_projeler = projeleri_yukle()
+        except (OSError, ValueError) as hata:
+            messagebox.showerror(
+                "Veri hatası", f"projeler.json okunamadı:\n{hata}")
+            return
+        if not yeni_projeler:
+            messagebox.showwarning(
+                "Veri hatası",
+                "projeler.json boş veya geçersiz görünüyor.\n"
+                "Dosyayı kontrol edip tekrar deneyin.")
+            return
+        self.ana.projeler = yeni_projeler
+        turler = turleri_listele(yeni_projeler)
+        self.tur_kutusu.config(values=turler)
+        if self.tur_kutusu.get() not in turler:
+            self.tur_kutusu.set(TUMU)
+        self._listeyi_doldur()
+        messagebox.showinfo("Yenilendi", f"{len(yeni_projeler)} proje yüklendi.")
 
     def _secim_degisti(self, olay=None):
         """Tablodaki seçime göre detay panelini doldurur."""
