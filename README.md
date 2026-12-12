@@ -73,6 +73,60 @@ Tek kişilik proje olduğu için tüm modüllerin sorumluluğu proje sahibindedi
 | `analiz.py` | Filtreleme, arama, istatistik | fonksiyon, `sorted`, liste/sözlük |
 | `arayuz.py` | Masaüstü arayüzü | `tkinter`, `ttk`, olay bağlama |
 
+## Veri düzenleme (proje ekleme / güncelleme / silme)
+
+Bütün projeler `data/projeler.json` dosyasında tutulur; **kod değiştirmek
+gerekmez**. `Proje` sınıfı her kaydı okurken doğrular, hatalı kayıt atlanır ve
+program çökmez.
+
+1. Masaüstündeki **`4 - Proje Ekle-Duzenle (JSON)`** kısayoluna çift tıkla
+   (dosya VS Code'da açılır) veya dosyayı GitHub'da düzenle.
+2. **Ekleme:** Bir kaydı kopyala (`{ ... },`), yapıştır ve alanları değiştir.
+   **Güncelleme:** Metni değiştir. **Silme:** Kaydın `{ ... }` bloğunu tamamen
+   sil (önceki kaydın sonundaki virgülü de kaldır).
+3. `Ctrl + S` ile kaydet.
+4. Uygulamada **Verileri Yenile** düğmesine bas; değişiklik anında listeye
+   yansır. (Program açıkken düzenleme yapılabilir.)
+
+Masaüstü kısayolu yoksa: `data/projeler.json` dosyasını VS Code ile aç.
+
+### Alanlar
+
+| Alan | Zorunlu | Açıklama |
+| --- | --- | --- |
+| `kimlik` | Evet | Benzersiz, boşluksuz, Türkçe karaktersiz (ör. `cam-saksi`) |
+| `ad` | Evet | Listede görünen başlık |
+| `tur` | Evet | Atık türü; yeni bir tür yazarsan filtre listesine eklenir |
+| `zorluk` | Hayır | `Kolay`, `Orta`, `Zor` (başka değer yazılırsa kayıt atlanır) |
+| `sure_dk` | Hayır | Tahmini süre, dakika (tam sayı) |
+| `atik_tasarrufu_g` | Hayır | Tahmini atık tasarrufu, gram (tam sayı) |
+| `araclar` | Hayır | Gerekli araçların listesi |
+| `adimlar` | Hayır | Yapılış adımları (sırayla) |
+
+### Kopyala-yapıştır şablonu
+
+```json
+{
+  "kimlik": "cam-saksi",
+  "ad": "Cam Kavanozdan Saksı",
+  "tur": "Cam Kavanoz",
+  "zorluk": "Kolay",
+  "sure_dk": 10,
+  "atik_tasarrufu_g": 300,
+  "araclar": ["Toprak", "Matkap"],
+  "adimlar": ["Kavanozu yıka.", "Dibine drenaj deliği aç.", "Toprağı doldur."]
+},
+```
+
+### Dikkat edilecekler
+
+- JSON'da metinler çift tırnak içinde olmalı; son elemandan sonra virgül
+  bırakılmaz.
+- Dosya bozuksa uygulama açılışta uyarı verir; **Verileri Yenile** hata
+  mesajında satır/karakter numarasını gösterir.
+- **GitHub'da biri (collaborator) düzenlediyse:** GitHub Desktop → `Pull
+  origin` → uygulamada **Verileri Yenile**.
+
 ## Teknolojiler
 
 - Python 3.14, yalnızca standart kütüphane: `tkinter`, `json`, `pathlib`,
