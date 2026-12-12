@@ -1,0 +1,3 @@
+# Harici kütüphane kullanılmıyor.
+# Proje yalnızca Python standart kütüphanesini kullanır:
+#   tkinter (arayüz), json (veri), pathlib, datetime
