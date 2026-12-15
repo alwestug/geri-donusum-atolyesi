@@ -1,13 +1,20 @@
-"""Tkinter tabanlı grafik arayüz: proje listesi, detay ve kayıt sekmeleri."""
+"""Tkinter tabanlı grafik arayüz: nebula başlık bandı, proje listesi ve form."""
 
 import tkinter as tk
+from pathlib import Path
 from tkinter import messagebox, ttk
 
 from src.analiz import (TUMU, gram_to_kg, istatistik, proje_filtrele,
                         turleri_listele)
-from src.modeller import Atik, Kayit
-from src.veri_islemleri import (kayit_ekle, kayitlari_temizle,
-                                projeleri_yukle)
+from src.modeller import Atik, Kayit, Proje
+from src.veri_islemleri import kayit_ekle, proje_ekle, projeleri_yukle
+
+ZEMIN = "#0B0724"
+PANEL = "#1B1240"
+NEON = "#8E44FF"
+KOYU = "#D2B3FF"
+METIN = "#F2EAFF"
+SOLUK = "#B7A3DD"
 
 
 class Uygulama(tk.Tk):
@@ -25,30 +32,78 @@ class Uygulama(tk.Tk):
         self.durum_guncelle()
 
     def _stil_ayarla(self):
-        """Yazı tiplerini ve pencere temasını ayarlar."""
+        """Gece gökyüzü (nebula) temayı ve yazı tiplerini ayarlar."""
+        self.configure(bg=ZEMIN)
         stil = ttk.Style(self)
-        if "vista" in stil.theme_names():
-            stil.theme_use("vista")
-        stil.configure("Baslik.TLabel", font=("Segoe UI", 17, "bold"))
-        stil.configure("Alt.TLabel", font=("Segoe UI", 9))
-        stil.configure("Durum.TLabel", font=("Segoe UI", 10, "bold"))
+        stil.theme_use("clam")
+        stil.configure(".", background=ZEMIN, foreground=METIN)
+        stil.configure("TFrame", background=ZEMIN)
+        stil.configure("TLabel", background=ZEMIN, foreground=METIN)
+        stil.configure("Durum.TLabel", font=("Segoe UI", 10, "bold"),
+                       foreground=KOYU)
+        stil.configure("TButton", background=NEON, foreground=METIN,
+                       bordercolor=KOYU, focuscolor=KOYU,
+                       lightcolor=NEON, darkcolor=NEON)
+        stil.map("TButton", background=[("active", KOYU)],
+                 foreground=[("active", ZEMIN)])
+        stil.configure("TNotebook", background=ZEMIN, borderwidth=0)
+        stil.configure("TNotebook.Tab", background=PANEL, foreground=SOLUK,
+                       padding=(14, 6), bordercolor=NEON,
+                       lightcolor=PANEL, darkcolor=PANEL)
+        stil.map("TNotebook.Tab", background=[("selected", ZEMIN)],
+                 foreground=[("selected", KOYU)])
+        stil.configure("Treeview", background=PANEL, fieldbackground=PANEL,
+                       foreground=METIN, bordercolor=NEON,
+                       lightcolor=PANEL, darkcolor=PANEL)
+        stil.configure("Treeview.Heading", background=KOYU,
+                       foreground=ZEMIN, lightcolor=KOYU, darkcolor=KOYU,
+                       relief="flat")
+        stil.map("Treeview.Heading", background=[("active", NEON)])
+        stil.map("Treeview", background=[("selected", NEON)],
+                 foreground=[("selected", METIN)])
+        stil.configure("TEntry", fieldbackground=PANEL, foreground=METIN,
+                       insertcolor=KOYU, bordercolor=NEON,
+                       lightcolor=PANEL, darkcolor=PANEL)
+        stil.configure("TCombobox", fieldbackground=PANEL, foreground=METIN,
+                       background=NEON, arrowcolor=METIN,
+                       selectbackground=NEON, selectforeground=METIN,
+                       bordercolor=KOYU, lightcolor=PANEL, darkcolor=PANEL)
+        stil.map("TCombobox", fieldbackground=[("readonly", PANEL)],
+                 background=[("readonly", NEON)],
+                 foreground=[("readonly", METIN)],
+                 selectbackground=[("readonly", PANEL)],
+                 selectforeground=[("readonly", METIN)])
+        stil.configure("TSpinbox", fieldbackground=PANEL, foreground=METIN,
+                       background=NEON, arrowcolor=METIN, insertcolor=KOYU,
+                       selectbackground=NEON, selectforeground=METIN,
+                       bordercolor=KOYU, lightcolor=NEON, darkcolor=NEON)
+        stil.map("TSpinbox", background=[("active", KOYU), ("pressed", KOYU)],
+                 arrowcolor=[("active", ZEMIN), ("pressed", ZEMIN)])
+        stil.configure("TScrollbar", background=NEON, troughcolor=PANEL,
+                       arrowcolor=METIN, bordercolor=PANEL,
+                       lightcolor=NEON, darkcolor=NEON)
+        self.option_add("*TCombobox*Listbox.background", PANEL)
+        self.option_add("*TCombobox*Listbox.foreground", METIN)
+        self.option_add("*TCombobox*Listbox.selectBackground", NEON)
 
     def _sekmeleri_olustur(self):
-        """Başlık alanını, sekmeleri ve durum çubuğunu oluşturur."""
-        ust = ttk.Frame(self, padding=(12, 10, 12, 0))
+        """Nebula başlık bandını, sekmeleri ve durum çubuğunu oluşturur."""
+        self.banner = tk.PhotoImage(file=str(
+            Path(__file__).resolve().parent.parent / "assets" / "nebula.png"))
+        ust = tk.Canvas(self, height=140, highlightthickness=0, bg=ZEMIN)
         ust.pack(fill="x")
-        ttk.Label(ust, text="Geri Dönüşüm Atölyesi",
-                  style="Baslik.TLabel").pack(anchor="w")
-        ttk.Label(ust, text="Atıklarını atmadan önce neye dönüşebileceğini keşfet.",
-                  style="Alt.TLabel").pack(anchor="w")
+        ust.create_image(0, 0, image=self.banner, anchor="nw")
+        ust.create_text(24, 60, text="Geri Dönüşüm Atölyesi", anchor="w",
+                        font=("Segoe UI", 22, "bold"), fill="#FFFFFF")
+        ust.create_text(24, 98, anchor="w", font=("Segoe UI", 10),
+                        fill=KOYU,
+                        text="Atıklarını atmadan önce neye dönüşebileceğini keşfet.")
 
         self.sekmeler = ttk.Notebook(self)
         self.sekmeler.pack(fill="both", expand=True, padx=12, pady=10)
 
         self.projeler_sekmesi = ProjelerSekmesi(self, self.sekmeler)
-        self.kayitlar_sekmesi = KayitlarSekmesi(self, self.sekmeler)
         self.sekmeler.add(self.projeler_sekmesi, text="  Projeler  ")
-        self.sekmeler.add(self.kayitlar_sekmesi, text="  Kayıtlarım  ")
 
         alt = ttk.Frame(self, padding=(12, 0, 12, 10))
         alt.pack(fill="x")
@@ -76,7 +131,6 @@ class Uygulama(tk.Tk):
             messagebox.showerror("Kayıt hatası", "Kayıt dosyasına yazılamadı.")
             return
         self.kayitlar.append(kayit)
-        self.kayitlar_sekmesi.yenile()
         self.durum_guncelle()
         messagebox.showinfo(
             "Kaydedildi",
@@ -117,6 +171,8 @@ class ProjelerSekmesi(ttk.Frame):
                    command=self._temizle).pack(side="left", padx=6)
         ttk.Button(filtre, text="Verileri Yenile",
                    command=self._verileri_yenile).pack(side="left")
+        ttk.Button(filtre, text="+ Proje Ekle",
+                   command=self._proje_ekle).pack(side="left", padx=(6, 0))
 
     def _liste_alani(self):
         """Solda sonuç tablosu, sağda detay paneli oluşturur."""
@@ -127,11 +183,10 @@ class ProjelerSekmesi(ttk.Frame):
         govde.rowconfigure(0, weight=1)
 
         self.tablo = ttk.Treeview(
-            govde, columns=("ad", "tur", "zorluk"), show="headings",
+            govde, columns=("ad", "tur"), show="headings",
             selectmode="browse")
         for kolon, baslik, genislik in (
-                ("ad", "Proje", 165), ("tur", "Atık türü", 95),
-                ("zorluk", "Zorluk", 75)):
+                ("ad", "Proje", 165), ("tur", "Atık türü", 95)):
             self.tablo.heading(kolon, text=baslik)
             self.tablo.column(kolon, width=genislik, anchor="w")
         self.tablo.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
@@ -153,7 +208,9 @@ class ProjelerSekmesi(ttk.Frame):
 
         self.detay = tk.Text(detay, wrap="word", height=18, relief="solid",
                              borderwidth=1, font=("Segoe UI", 10),
-                             padx=10, pady=8)
+                             padx=10, pady=8, bg=PANEL, fg=METIN,
+                             insertbackground=KOYU, selectbackground=NEON,
+                             selectforeground=METIN, highlightbackground=NEON)
         self.detay.grid(row=1, column=0, sticky="nsew")
         self.detay.config(state="disabled")
 
@@ -173,12 +230,24 @@ class ProjelerSekmesi(ttk.Frame):
         self.tablo.delete(*self.tablo.get_children())
         for proje in projeler:
             self.tablo.insert("", "end", iid=proje.kimlik,
-                              values=(proje.ad, proje.tur, proje.zorluk))
+                              values=(proje.ad, proje.tur))
         self.secili_proje = None
         self.kaydet_dugmesi.config(state="disabled")
         self.baslik.config(text=f"{len(projeler)} proje listelendi.")
         self._metni_temizle()
         self._metin_yaz("Soldan bir proje seçerek adımları görebilirsin.")
+
+    def yenile(self):
+        """Tür kutusunu ve tabloyu güncel proje listesine göre yeniler."""
+        turler = turleri_listele(self.ana.projeler)
+        self.tur_kutusu.config(values=turler)
+        if self.tur_kutusu.get() not in turler:
+            self.tur_kutusu.set(TUMU)
+        self._listeyi_doldur()
+
+    def _proje_ekle(self):
+        """Yeni proje ekleme formunu açar."""
+        EklePenceresi(self)
 
     def _filtrele(self, olay=None):
         """Tür ve arama kutusuna göre tabloyu süzer."""
@@ -207,11 +276,7 @@ class ProjelerSekmesi(ttk.Frame):
                 "Dosyayı kontrol edip tekrar deneyin.")
             return
         self.ana.projeler = yeni_projeler
-        turler = turleri_listele(yeni_projeler)
-        self.tur_kutusu.config(values=turler)
-        if self.tur_kutusu.get() not in turler:
-            self.tur_kutusu.set(TUMU)
-        self._listeyi_doldur()
+        self.yenile()
         messagebox.showinfo("Yenilendi", f"{len(yeni_projeler)} proje yüklendi.")
 
     def _secim_degisti(self, olay=None):
@@ -233,7 +298,6 @@ class ProjelerSekmesi(ttk.Frame):
         self._metni_temizle()
         satirlar = [
             ("Atık türü: ", f"{proje.tur}\n"),
-            ("Zorluk: ", f"{proje.zorluk}\n"),
             ("Süre: ", f"{proje.sure_dk} dakika\n"),
             ("Tahmini atık tasarrufu: ",
              f"{proje.atik_tasarrufu_g} gram\n\n"),
@@ -254,7 +318,8 @@ class ProjelerSekmesi(ttk.Frame):
         self.detay.config(state="normal")
         etiket = "kalin" if kalin else "normal"
         self.detay.insert("end", metin, etiket)
-        self.detay.tag_configure("kalin", font=("Segoe UI", 10, "bold"))
+        self.detay.tag_configure("kalin", font=("Segoe UI", 10, "bold"),
+                                 foreground=KOYU)
         self.detay.config(state="disabled")
 
     def _metni_temizle(self):
@@ -276,71 +341,75 @@ class ProjelerSekmesi(ttk.Frame):
         self.adet_kutusu.set(1)
 
 
-class KayitlarSekmesi(ttk.Frame):
-    """Kullanıcının 'yaptım' kayıtlarını listeleyen sekme."""
+class EklePenceresi(tk.Toplevel):
+    """Yeni proje ekleme formu (+ düğmesi)."""
 
-    def __init__(self, ana, ebeveyn):
-        super().__init__(ebeveyn, padding=10)
-        self.ana = ana
-        self._tablo_alani()
-        self._dugme_alani()
-        self.yenile()
+    def __init__(self, sekme):
+        super().__init__(sekme)
+        self.sekme = sekme
+        self.title("Yeni Proje Ekle")
+        self.resizable(False, False)
+        self.configure(bg=ZEMIN)
+        self.girisler = {}
+        for satir, (etiket, anahtar) in enumerate((
+                ("Ad", "ad"), ("Atık türü", "tur"),
+                ("Süre (dk)", "sure_dk"), ("Tasarruf (g)", "atik_tasarrufu_g"))):
+            ttk.Label(self, text=etiket).grid(row=satir, column=0, sticky="w",
+                                              padx=10, pady=4)
+            giris = ttk.Entry(self, width=34)
+            giris.grid(row=satir, column=1, padx=10, pady=4)
+            self.girisler[anahtar] = giris
 
-    def _tablo_alani(self):
-        """Kayıt tablosunu ve özet etiketini oluşturur."""
-        self.ozet = ttk.Label(self, text="", font=("Segoe UI", 10, "bold"))
-        self.ozet.pack(anchor="w", pady=(0, 8))
+        ttk.Label(self, text="Araçlar (virgülle)").grid(
+            row=4, column=0, sticky="nw", padx=10, pady=4)
+        self.araclar = tk.Text(self, width=34, height=3, bg=PANEL, fg=METIN,
+                               insertbackground=KOYU, selectbackground=NEON,
+                               selectforeground=METIN)
+        self.araclar.grid(row=4, column=1, padx=10, pady=4)
 
-        cerceve = ttk.Frame(self)
-        cerceve.pack(fill="both", expand=True)
+        ttk.Label(self, text="Adımlar (her satır bir adım)").grid(
+            row=5, column=0, sticky="nw", padx=10, pady=4)
+        self.adimlar = tk.Text(self, width=34, height=7, bg=PANEL, fg=METIN,
+                               insertbackground=KOYU, selectbackground=NEON,
+                               selectforeground=METIN)
+        self.adimlar.grid(row=5, column=1, padx=10, pady=4)
 
-        self.tablo = ttk.Treeview(
-            cerceve, columns=("tarih", "proje", "tur", "adet", "tasarruf"),
-            show="headings")
-        basliklar = (("tarih", "Tarih", 90), ("proje", "Proje", 260),
-                     ("tur", "Atık türü", 120), ("adet", "Adet", 60),
-                     ("tasarruf", "Tasarruf", 100))
-        for kolon, baslik, genislik in basliklar:
-            self.tablo.heading(kolon, text=baslik)
-            self.tablo.column(kolon, width=genislik, anchor="w")
-        self.tablo.pack(side="left", fill="both", expand=True)
+        ttk.Button(self, text="Kaydet", command=self._kaydet).grid(
+            row=6, column=0, columnspan=2, pady=10)
 
-        kaydirma = ttk.Scrollbar(cerceve, orient="vertical",
-                                 command=self.tablo.yview)
-        self.tablo.configure(yscrollcommand=kaydirma.set)
-        kaydirma.pack(side="right", fill="y")
-
-    def _dugme_alani(self):
-        """Yenile ve temizle düğmelerini yerleştirir."""
-        dugmeler = ttk.Frame(self)
-        dugmeler.pack(fill="x", pady=(8, 0))
-        ttk.Button(dugmeler, text="Yenile",
-                   command=self.yenile).pack(side="left")
-        ttk.Button(dugmeler, text="Kayıtları Temizle",
-                   command=self._temizle).pack(side="left", padx=6)
-
-    def yenile(self):
-        """Kayıt tablosunu ve özet satırını günceller."""
-        self.tablo.delete(*self.tablo.get_children())
-        for kayit in reversed(self.ana.kayitlar):
-            self.tablo.insert(
-                "", "end",
-                values=(kayit.tarih, kayit.proje_adi, kayit.tur, kayit.adet,
-                        f"{kayit.toplam_tasarruf_g()} g"))
-        ozet = istatistik(self.ana.kayitlar)
-        self.ozet.config(
-            text=(f"{ozet['cevher']} kayıt • {ozet['proje_cesidi']} farklı proje • "
-                  f"toplam {gram_to_kg(ozet['tasarruf_g'])} atık değerlendirildi"))
-
-    def _temizle(self):
-        """Onay alarak tüm kayıtları siler."""
-        if not self.ana.kayitlar:
-            messagebox.showinfo("Kayıtlar", "Silinecek kayıt yok.")
+    def _kaydet(self):
+        """Formdaki bilgileri doğrulayıp projeler.json dosyasına yazar."""
+        projeler = self.sekme.ana.projeler
+        kimlikler = {p.kimlik for p in projeleri_yukle()} | {
+            p.kimlik for p in projeler}
+        kimlik = f"proje-{len(projeler) + 1}"
+        while kimlik in kimlikler:
+            kimlik += "x"
+        try:
+            veri = {
+                "kimlik": kimlik,
+                "ad": self.girisler["ad"].get().strip(),
+                "tur": self.girisler["tur"].get().strip(),
+                "sure_dk": int(self.girisler["sure_dk"].get() or 0),
+                "atik_tasarrufu_g": int(
+                    self.girisler["atik_tasarrufu_g"].get() or 0),
+                "araclar": [a.strip() for a in
+                            self.araclar.get("1.0", "end").split(",")
+                            if a.strip()],
+                "adimlar": [s.strip() for s in
+                            self.adimlar.get("1.0", "end").splitlines()
+                            if s.strip()],
+            }
+            if not veri["ad"] or not veri["tur"]:
+                raise ValueError("Ad ve atık türü zorunludur.")
+            proje = Proje(veri)
+        except (ValueError, TypeError) as hata:
+            messagebox.showwarning("Form hatası", f"Bilgileri kontrol et:\n{hata}")
             return
-        if not messagebox.askyesno("Emin misin?",
-                                   "Tüm kayıtlar silinecek. Devam edilsin mi?"):
+        if not proje_ekle(proje.sozluk()):
+            messagebox.showerror("Dosya hatası", "projeler.json yazılamadı.")
             return
-        if kayitlari_temizle():
-            self.ana.kayitlar.clear()
-            self.yenile()
-            self.ana.durum_guncelle()
+        projeler.append(proje)
+        self.sekme.yenile()
+        messagebox.showinfo("Eklendi", f"'{proje.ad}' projelere eklendi.")
+        self.destroy()

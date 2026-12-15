@@ -2,8 +2,6 @@
 
 from datetime import date
 
-GECERLI_ZORLUKLAR = ("Kolay", "Orta", "Zor")
-
 
 class Proje:
     """Veri dosyasındaki bir geri dönüşüm fikrini temsil eder."""
@@ -12,9 +10,6 @@ class Proje:
         self.kimlik = str(veri["kimlik"])
         self.ad = str(veri["ad"])
         self.tur = str(veri["tur"])
-        self.zorluk = str(veri.get("zorluk", "Kolay"))
-        if self.zorluk not in GECERLI_ZORLUKLAR:
-            raise ValueError(f"Geçersiz zorluk: {self.zorluk}")
         self.sure_dk = int(veri.get("sure_dk", 0))
         self.atik_tasarrufu_g = int(veri.get("atik_tasarrufu_g", 0))
         self.araclar = [str(a) for a in veri.get("araclar", [])]
@@ -22,8 +17,20 @@ class Proje:
 
     def ozet(self):
         """Tek satırlık kısa tanıtım döndürür."""
-        return (f"{self.ad} | {self.tur} | {self.zorluk} | "
+        return (f"{self.ad} | {self.tur} | "
                 f"{self.sure_dk} dk | {self.atik_tasarrufu_g} g")
+
+    def sozluk(self):
+        """Projeyi JSON'a yazılabilir sözlüğe çevirir."""
+        return {
+            "kimlik": self.kimlik,
+            "ad": self.ad,
+            "tur": self.tur,
+            "sure_dk": self.sure_dk,
+            "atik_tasarrufu_g": self.atik_tasarrufu_g,
+            "araclar": self.araclar,
+            "adimlar": self.adimlar,
+        }
 
     def __str__(self):
         return self.ad

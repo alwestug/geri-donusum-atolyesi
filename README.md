@@ -24,9 +24,12 @@ program toplam tasarrufu kilogram cinsinden raporlar.
 ## Özellikler
 
 - 12 hazır geri dönüşüm projesi (JSON veri dosyasında, koda gömülü değil)
+- Arayüzdeki **+ Proje Ekle** düğmesi: form doldur → `data/projeler.json`'a
+  kalıcı olarak eklenir (kod değiştirmeden yeni proje)
 - Atık türüne göre filtreleme ve anahtar kelimeyle arama
-- Zorluk ve süreye göre sıralı öneri
-- "Yaptım" kayıtları (`data/kayitlar.json`) ve toplam tasarruf hesabı
+- Süreye göre sıralı öneri
+- "Yaptım" kayıtları (masaüstündeki `recycle-ai\kayitlar.json` dosyasına
+  yazılır) ve toplam tasarruf hesabı
 - Hatalı girdi ve bozuk dosyada çökmeyen `try/except` yönetimi
 - Türkçe, tek tıkla açılan tkinter masaüstü arayüzü
 
@@ -65,10 +68,11 @@ geri-donusum-atolyesi/
 │   ├── modeller.py          # Proje, Atik, Kayit sınıfları
 │   ├── veri_islemleri.py    # JSON okuma/yazma ve doğrulama
 │   ├── analiz.py            # Filtreleme, arama, istatistik
-│   └── arayuz.py            # Tkinter arayüzü
+│   └── arayuz.py            # Tkinter arayüzü (nebula başlık bandı, koyu mor tema)
+├── assets/
+│   └── nebula.png           # Başlık bandı gece gökyüzü görseli (1400×140)
 ├── data/
-│   ├── projeler.json        # 12 geri dönüşüm projesi
-│   └── kayitlar.json        # Kullanıcının "yaptım" kayıtları
+│   └── projeler.json        # 12 geri dönüşüm projesi
 ├── docs/
 │   └── diyagramlar.md       # Akış ve UML sınıf diyagramları (Mermaid)
 └── requirements.txt
@@ -92,6 +96,17 @@ Bütün projeler `data/projeler.json` dosyasında tutulur; **kod değiştirmek
 gerekmez**. `Proje` sınıfı her kaydı okurken doğrular, hatalı kayıt atlanır ve
 program çökmez.
 
+### Arayüzden ekleme (en kolay yol)
+
+**Projeler** sekmesindeki **+ Proje Ekle** düğmesine bas; açılan formda Ad,
+Atık türü, Süre (dk), Tasarruf (g) alanlarını doldur;
+Araçları virgülle ayır, Adımları her satıra bir adım gelecek şekilde yaz.
+**Kaydet**'e basınca proje hem listeye eklenir hem `data/projeler.json`
+dosyasına kalıcı olarak yazılır (`kimlik` otomatik üretilir, ör. `proje-13`).
+Hatalı/eksik girişte uyarı çıkar, dosyaya hiçbir şey yazılmaz.
+
+### Dosyadan düzenleme (alternatif)
+
 1. Masaüstündeki **`4 - Proje Ekle-Duzenle (JSON)`** kısayoluna çift tıkla
    (dosya VS Code'da açılır) veya dosyayı GitHub'da düzenle.
 2. **Ekleme:** Bir kaydı kopyala (`{ ... },`), yapıştır ve alanları değiştir.
@@ -110,7 +125,6 @@ Masaüstü kısayolu yoksa: `data/projeler.json` dosyasını VS Code ile aç.
 | `kimlik` | Evet | Benzersiz, boşluksuz, Türkçe karaktersiz (ör. `cam-saksi`) |
 | `ad` | Evet | Listede görünen başlık |
 | `tur` | Evet | Atık türü; yeni bir tür yazarsan filtre listesine eklenir |
-| `zorluk` | Hayır | `Kolay`, `Orta`, `Zor` (başka değer yazılırsa kayıt atlanır) |
 | `sure_dk` | Hayır | Tahmini süre, dakika (tam sayı) |
 | `atik_tasarrufu_g` | Hayır | Tahmini atık tasarrufu, gram (tam sayı) |
 | `araclar` | Hayır | Gerekli araçların listesi |
@@ -123,7 +137,6 @@ Masaüstü kısayolu yoksa: `data/projeler.json` dosyasını VS Code ile aç.
   "kimlik": "cam-saksi",
   "ad": "Cam Kavanozdan Saksı",
   "tur": "Cam Kavanoz",
-  "zorluk": "Kolay",
   "sure_dk": 10,
   "atik_tasarrufu_g": 300,
   "araclar": ["Toprak", "Matkap"],

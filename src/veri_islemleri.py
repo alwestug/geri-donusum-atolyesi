@@ -7,7 +7,8 @@ from src.modeller import Kayit, Proje
 
 KLASOR = Path(__file__).resolve().parent.parent
 PROJE_DOSYASI = KLASOR / "data" / "projeler.json"
-KAYIT_DOSYASI = KLASOR / "data" / "kayitlar.json"
+KAYIT_DOSYASI = (Path.home() / "OneDrive" / "Desktop" / "recycle-ai"
+                 / "kayitlar.json")
 
 
 def json_oku(dosya_yolu, varsayilan=None):
@@ -47,6 +48,18 @@ def projeleri_yukle(dosya_yolu=PROJE_DOSYASI):
     return projeler
 
 
+def proje_ekle(proje_sozluk, dosya_yolu=PROJE_DOSYASI):
+    """Yeni projeyi projeler.json dosyasının sonuna ekler."""
+    projeler = json_oku(dosya_yolu, varsayilan=[])
+    projeler.append(proje_sozluk)
+    try:
+        json_yaz(dosya_yolu, projeler)
+    except OSError as hata:
+        print(f"HATA: Proje yazılamadı ({hata}).")
+        return False
+    return True
+
+
 def kayitlari_yukle(dosya_yolu=KAYIT_DOSYASI):
     """kayitlar.json dosyasını okuyup Kayit nesneleri listesi döndürür."""
     ham_veri = json_oku(dosya_yolu, varsayilan=[])
@@ -71,8 +84,3 @@ def kayit_ekle(kayit, dosya_yolu=KAYIT_DOSYASI):
         print(f"HATA: Kayıt yazılamadı ({hata}).")
         return False
     return True
-
-
-def kayitlari_temizle(dosya_yolu=KAYIT_DOSYASI):
-    """Kayıt dosyasını boş liste ile sıfırlar."""
-    return json_yaz(dosya_yolu, [])

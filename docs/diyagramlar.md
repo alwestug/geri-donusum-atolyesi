@@ -8,7 +8,7 @@ tutulur. GitHub bu dosyayı doğrudan çizer; raporda kullanmak için
 
 ```mermaid
 flowchart TD
-    A([Başla]) --> B[projeler.json ve kayitlar.json oku]
+    A([Başla]) --> B[projeler.json ve recycle-ai kayitlar.json oku]
     B --> C{Dosya okunabildi mi?}
     C -- Hayır --> D[Varsayılan boş liste kullan / uyarı yazdır]
     C -- Evet --> E[Proje nesneleri oluştur]
@@ -22,8 +22,8 @@ flowchart TD
     J --> K{Yaptım, Kaydet?}
     K -- Hayır --> G
     K -- Evet --> L[Kayit nesnesi oluştur]
-    L --> M[kayitlar.json dosyasına ekle]
-    M --> N[Durum çubuğu ve kayıt tablosunu yenile]
+    L --> M[Masaüstü recycle-ai klasöründeki kayitlar.json dosyasına ekle]
+    M --> N[Durum çubuğunu yenile]
     N --> G
     G --> O([Kapat])
 ```
@@ -36,12 +36,12 @@ classDiagram
         +String kimlik
         +String ad
         +String tur
-        +String zorluk
         +int sure_dk
         +int atik_tasarrufu_g
         +List~str~ araclar
         +List~str~ adimlar
         +ozet() str
+        +sozluk() dict
     }
 
     class Atik {
@@ -72,5 +72,5 @@ classDiagram
     Uygulama "1" o-- "*" Kayit : biriktirir
     Kayit ..> Proje : proje_adi ile bagli
     Uygulama <|-- ProjelerSekmesi
-    Uygulama <|-- KayitlarSekmesi
+    ProjelerSekmesi <|-- EklePenceresi
 ```

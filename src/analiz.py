@@ -23,17 +23,15 @@ def proje_filtrele(projeler, tur=TUMU, arama=""):
     return sonuclar
 
 
-def zorluga_gore_sirala(projeler):
-    """Projeleri kolaydan zora doğru sıralar."""
-    sira = {"Kolay": 0, "Orta": 1, "Zor": 2}
-    return sorted(projeler, key=lambda p: (sira.get(p.zorluk, 9), p.sure_dk))
+def sureye_gore_sirala(projeler):
+    """Projeleri kısa süreden uzuna doğru sıralar."""
+    return sorted(projeler, key=lambda p: p.sure_dk)
 
 
 def oneri_getir(projeler, tur, limit=5):
-    """Seçilen atık türü için en kolay ve en çok tasarruf sağlayan öneriler."""
+    """Seçilen atık türü için en kısa süreli önerileri döndürür."""
     uygunlar = [p for p in projeler if p.tur == tur]
-    uygunlar = zorluga_gore_sirala(uygunlar)
-    return uygunlar[:limit]
+    return sureye_gore_sirala(uygunlar)[:limit]
 
 
 def toplam_tasarruf_g(kayitlar):
