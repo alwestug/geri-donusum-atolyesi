@@ -78,6 +78,23 @@ geri-donusum-atolyesi/
 └── requirements.txt
 ```
 
+## Veriler nerede? (veritabanı)
+
+Projede ayrı bir veritabanı sunucusu yoktur; **veritabanı olarak JSON dosyaları**
+kullanılır (iki dosya):
+
+| Veri | Dosya | Konum |
+| --- | --- | --- |
+| 12 geri dönüşüm projesi (katalog) | `data/projeler.json` | Depo içinde |
+| Kullanıcının "Yaptım" kayıtları | `kayitlar.json` | Masaüstü `recycle-ai\` klasörü |
+
+- Program açılışta iki dosyayı da okur: `projeleri_yukle()` ve
+  `kayitlari_yukle()` (`src/veri_islemleri.py`).
+- **+ Proje Ekle** → `data/projeler.json` dosyasına yazar (`proje_ekle()`).
+- **Yaptım, Kaydet** → `recycle-ai\kayitlar.json` dosyasına yazar
+  (`kayit_ekle()`). Bu yol `KAYIT_DOSYASI` sabitinde tanımlıdır.
+- Dosya yoksa veya bozuksa program çökmez; boş listeyle devam edip uyarı verir.
+
 ## Modüller ve görev dağılımı
 
 Tek kişilik proje olduğu için tüm modüllerin sorumluluğu proje sahibindedir.
@@ -167,7 +184,7 @@ modülün satır satır açıklaması rapor ve sunumda yapılmaktadır.
 
 ## Rapor
 
-5 sayfalık rapor PDF'i: [`docs/rapor.pdf`](docs/rapor.pdf) (4 sayfa, diyagramlar dahil)
+Rapor PDF'i (4 sayfa, diyagramlar dahil): [`docs/rapor.pdf`](docs/rapor.pdf)
 
 ## Ekran görüntüsü
 
