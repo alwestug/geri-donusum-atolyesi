@@ -5,8 +5,7 @@ TUMU = "Tümü"
 
 def turleri_listele(projeler):
     """Projelerde geçen atık türlerini alfabetik olarak döndürür."""
-    turler = sorted({proje.tur for proje in projeler})
-    return [TUMU] + turler
+    return [TUMU] + sorted({proje.tur for proje in projeler})
 
 
 def proje_filtrele(projeler, tur=TUMU, arama=""):
@@ -30,8 +29,7 @@ def sureye_gore_sirala(projeler):
 
 def oneri_getir(projeler, tur, limit=5):
     """Seçilen atık türü için en kısa süreli önerileri döndürür."""
-    uygunlar = [p for p in projeler if p.tur == tur]
-    return sureye_gore_sirala(uygunlar)[:limit]
+    return sureye_gore_sirala([p for p in projeler if p.tur == tur])[:limit]
 
 
 def toplam_tasarruf_g(kayitlar):
@@ -46,9 +44,6 @@ def gram_to_kg(gram):
 
 def istatistik(kayitlar):
     """Kayıtlar için özet sözlüğü (adet, çeşit, tasarruf) hesaplar."""
-    return {
-        "cevher": len(kayitlar),
-        "proje_cesidi": len({k.proje_adi for k in kayitlar}),
-        "toplam_adet": sum(k.adet for k in kayitlar),
-        "tasarruf_g": toplam_tasarruf_g(kayitlar),
-    }
+    return {"cevher": len(kayitlar), "proje_cesidi": len({k.proje_adi for k in kayitlar}),
+            "toplam_adet": sum(k.adet for k in kayitlar),
+            "tasarruf_g": toplam_tasarruf_g(kayitlar)}

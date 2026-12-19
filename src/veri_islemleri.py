@@ -7,8 +7,7 @@ from src.modeller import Kayit, Proje
 
 KLASOR = Path(__file__).resolve().parent.parent
 PROJE_DOSYASI = KLASOR / "data" / "projeler.json"
-KAYIT_DOSYASI = (Path.home() / "OneDrive" / "Desktop" / "recycle-ai"
-                 / "kayitlar.json")
+KAYIT_DOSYASI = Path.home() / "OneDrive" / "Desktop" / "recycle-ai" / "kayitlar.json"
 
 
 def json_oku(dosya_yolu, varsayilan=None):
@@ -38,7 +37,6 @@ def projeleri_yukle(dosya_yolu=PROJE_DOSYASI):
     ham_veri = json_oku(dosya_yolu, varsayilan=[])
     if not isinstance(ham_veri, list):
         raise ValueError("projeler.json bir liste içermelidir.")
-
     projeler = []
     for kayit in ham_veri:
         try:
@@ -65,7 +63,6 @@ def kayitlari_yukle(dosya_yolu=KAYIT_DOSYASI):
     ham_veri = json_oku(dosya_yolu, varsayilan=[])
     if not isinstance(ham_veri, list):
         return []
-
     kayitlar = []
     for kayit in ham_veri:
         nesne = Kayit.sozlukten(kayit)
