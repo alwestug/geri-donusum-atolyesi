@@ -124,16 +124,15 @@ Hatalı/eksik girişte uyarı çıkar, dosyaya hiçbir şey yazılmaz.
 
 ### Dosyadan düzenleme (alternatif)
 
-1. Masaüstündeki **`4 - Proje Ekle-Duzenle (JSON)`** kısayoluna çift tıkla
-   (dosya VS Code'da açılır) veya dosyayı GitHub'da düzenle.
+1. `data/projeler.json` dosyasını VS Code'da aç (Masaüstündeki
+   **`2 - Kod Paneli (VS Code)`** kısayoluyla proje klasörünü açıp `data`
+   klasöründen dosyaya tıkla) veya dosyayı GitHub'da düzenle.
 2. **Ekleme:** Bir kaydı kopyala (`{ ... },`), yapıştır ve alanları değiştir.
    **Güncelleme:** Metni değiştir. **Silme:** Kaydın `{ ... }` bloğunu tamamen
    sil (önceki kaydın sonundaki virgülü de kaldır).
 3. `Ctrl + S` ile kaydet.
 4. Uygulamada **Verileri Yenile** düğmesine bas; değişiklik anında listeye
    yansır. (Program açıkken düzenleme yapılabilir.)
-
-Masaüstü kısayolu yoksa: `data/projeler.json` dosyasını VS Code ile aç.
 
 ### Alanlar
 
