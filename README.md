@@ -74,7 +74,10 @@ geri-donusum-atolyesi/
 ├── data/
 │   └── projeler.json        # 12 geri dönüşüm projesi
 ├── docs/
-│   └── diyagramlar.md       # Akış ve UML sınıf diyagramları (Mermaid)
+│   ├── diyagramlar.md       # Akış ve UML sınıf diyagramları (Mermaid)
+│   ├── ekran-goruntusu.png  # Uygulama ekran görüntüsü
+│   ├── rapor.pdf            # 4 sayfalık proje raporu
+│   └── sunum-ozeti.pdf      # 5 sayfalık sunum özeti
 └── requirements.txt
 ```
 
@@ -181,9 +184,10 @@ Hatalı/eksik girişte uyarı çıkar, dosyaya hiçbir şey yazılmaz.
 Proje iskeleti ve kod yazımında yapay zekâ asistanından destek alındı; her
 modülün satır satır açıklaması rapor ve sunumda yapılmaktadır.
 
-## Rapor
+## Rapor ve sunum
 
-Rapor PDF'i (4 sayfa, diyagramlar dahil): [`docs/rapor.pdf`](docs/rapor.pdf)
+- Proje raporu (4 sayfa, diyagramlar dahil): [`docs/rapor.pdf`](docs/rapor.pdf)
+- Sunum özeti (5 sayfa): [`docs/sunum-ozeti.pdf`](docs/sunum-ozeti.pdf)
 
 ## Ekran görüntüsü
 

@@ -35,26 +35,15 @@ class Uygulama(tk.Tk):
             "TFrame": dict(background=ZEMIN),
             "TLabel": dict(background=ZEMIN, foreground=METIN),
             "Durum.TLabel": dict(font=("Segoe UI", 10, "bold"), foreground=KOYU),
-            "TButton": dict(background=NEON, foreground=METIN, bordercolor=KOYU, focuscolor=KOYU,
-                            lightcolor=NEON, darkcolor=NEON),
+            "TButton": dict(background=NEON, foreground=METIN, bordercolor=KOYU, focuscolor=KOYU, lightcolor=NEON, darkcolor=NEON),
             "TNotebook": dict(background=ZEMIN, borderwidth=0),
-            "TNotebook.Tab": dict(background=PANEL, foreground=SOLUK, padding=(14, 6),
-                                  bordercolor=NEON, lightcolor=PANEL, darkcolor=PANEL),
-            "Treeview": dict(background=PANEL, fieldbackground=PANEL, foreground=METIN,
-                             bordercolor=NEON, lightcolor=PANEL, darkcolor=PANEL),
-            "Treeview.Heading": dict(background=KOYU, foreground=ZEMIN, lightcolor=KOYU,
-                                     darkcolor=KOYU, relief="flat"),
-            "TEntry": dict(fieldbackground=PANEL, foreground=METIN, insertcolor=KOYU,
-                           bordercolor=NEON, lightcolor=PANEL, darkcolor=PANEL),
-            "TCombobox": dict(fieldbackground=PANEL, foreground=METIN, background=NEON,
-                              arrowcolor=METIN, selectbackground=NEON, selectforeground=METIN,
-                              bordercolor=KOYU, lightcolor=PANEL, darkcolor=PANEL),
-            "TSpinbox": dict(fieldbackground=PANEL, foreground=METIN, background=NEON,
-                             arrowcolor=METIN, insertcolor=KOYU, selectbackground=NEON,
-                             selectforeground=METIN, bordercolor=KOYU, lightcolor=NEON,
-                             darkcolor=NEON),
-            "TScrollbar": dict(background=NEON, troughcolor=PANEL, arrowcolor=METIN,
-                               bordercolor=PANEL, lightcolor=NEON, darkcolor=NEON),
+            "TNotebook.Tab": dict(background=PANEL, foreground=SOLUK, padding=(14, 6), bordercolor=NEON, lightcolor=PANEL, darkcolor=PANEL),
+            "Treeview": dict(background=PANEL, fieldbackground=PANEL, foreground=METIN, bordercolor=NEON, lightcolor=PANEL, darkcolor=PANEL),
+            "Treeview.Heading": dict(background=KOYU, foreground=ZEMIN, lightcolor=KOYU, darkcolor=KOYU, relief="flat"),
+            "TEntry": dict(fieldbackground=PANEL, foreground=METIN, insertcolor=KOYU, bordercolor=NEON, lightcolor=PANEL, darkcolor=PANEL),
+            "TCombobox": dict(fieldbackground=PANEL, foreground=METIN, background=NEON, arrowcolor=METIN, selectbackground=NEON, selectforeground=METIN, bordercolor=KOYU, lightcolor=PANEL, darkcolor=PANEL),
+            "TSpinbox": dict(fieldbackground=PANEL, foreground=METIN, background=NEON, arrowcolor=METIN, insertcolor=KOYU, selectbackground=NEON, selectforeground=METIN, bordercolor=KOYU, lightcolor=NEON, darkcolor=NEON),
+            "TScrollbar": dict(background=NEON, troughcolor=PANEL, arrowcolor=METIN, bordercolor=PANEL, lightcolor=NEON, darkcolor=NEON),
         }
         for ad, secenekler in ayar.items():
             stil.configure(ad, **secenekler)
@@ -62,10 +51,8 @@ class Uygulama(tk.Tk):
         stil.map("TNotebook.Tab", background=[("selected", ZEMIN)], foreground=[("selected", KOYU)])
         stil.map("Treeview.Heading", background=[("active", NEON)])
         stil.map("Treeview", background=[("selected", NEON)], foreground=[("selected", METIN)])
-        stil.map("TCombobox", fieldbackground=[("readonly", PANEL)], background=[("readonly", NEON)], foreground=[("readonly", METIN)],
-                 selectbackground=[("readonly", PANEL)], selectforeground=[("readonly", METIN)])
-        stil.map("TSpinbox", background=[("active", KOYU), ("pressed", KOYU)],
-                 arrowcolor=[("active", ZEMIN), ("pressed", ZEMIN)])
+        stil.map("TCombobox", fieldbackground=[("readonly", PANEL)], background=[("readonly", NEON)], foreground=[("readonly", METIN)], selectbackground=[("readonly", PANEL)], selectforeground=[("readonly", METIN)])
+        stil.map("TSpinbox", background=[("active", KOYU), ("pressed", KOYU)], arrowcolor=[("active", ZEMIN), ("pressed", ZEMIN)])
         for secenek, renk in (("background", PANEL), ("foreground", METIN), ("selectBackground", NEON)):
             self.option_add(f"*TCombobox*Listbox.{secenek}", renk)
 
@@ -89,21 +76,17 @@ class Uygulama(tk.Tk):
     def durum_guncelle(self):
         """Alt çubuktaki özet bilgiyi yeniler."""
         ozet = istatistik(self.kayitlar)
-        self.durum.config(text=(f"Yapılan uygulama: {ozet['cevher']}  |  "
-                                f"Farklı proje: {ozet['proje_cesidi']}  |  "
-                                f"Toplam atık tasarrufu: {gram_to_kg(ozet['tasarruf_g'])}"))
+        self.durum.config(text=f"Yapılan uygulama: {ozet['cevher']}  |  Farklı proje: {ozet['proje_cesidi']}  |  Toplam atık tasarrufu: {gram_to_kg(ozet['tasarruf_g'])}")
 
     def kayit_yap(self, proje, adet=1):
         """Seçilen projeyi, girilen adetle 'yaptım' olarak kaydeder."""
         try:
             atik = Atik(proje.tur, adet)
         except ValueError as hata:
-            messagebox.showwarning("Geçersiz adet", str(hata))
-            return
+            return messagebox.showwarning("Geçersiz adet", str(hata))
         kayit = Kayit(proje.ad, atik.tur, atik.adet, proje.atik_tasarrufu_g)
         if not kayit_ekle(kayit):
-            messagebox.showerror("Kayıt hatası", "Kayıt dosyasına yazılamadı.")
-            return
+            return messagebox.showerror("Kayıt hatası", "Kayıt dosyasına yazılamadı.")
         self.kayitlar.append(kayit)
         self.durum_guncelle()
         messagebox.showinfo("Kaydedildi", f"'{proje.ad}' ({kayit.adet} adet) listene eklendi.\nTahmini atık tasarrufu: {kayit.toplam_tasarruf_g()} g")
@@ -132,16 +115,15 @@ class ProjelerSekmesi(ttk.Frame):
         self.arama = ttk.Entry(filtre, width=26)
         self.arama.pack(side="left", padx=6)
         self.arama.bind("<Return>", self._filtrele)
-        for metin, komut, padx in (("Ara", self._filtrele, 0), ("Temizle", self._temizle, 6), ("Verileri Yenile", self._verileri_yenile, 0),
-                                   ("+ Proje Ekle", self._proje_ekle, (6, 0))):
+        for metin, komut, padx in (("Ara", self._filtrele, 0), ("Temizle", self._temizle, 6), ("Verileri Yenile", self._verileri_yenile, 0), ("+ Proje Ekle", self._proje_ekle, (6, 0))):
             ttk.Button(filtre, text=metin, command=komut).pack(side="left", padx=padx)
 
     def _liste_alani(self):
         """Solda sonuç tablosu, sağda detay paneli oluşturur."""
         govde = ttk.Frame(self)
         govde.pack(fill="both", expand=True)
-        govde.columnconfigure(0, weight=3)
-        govde.columnconfigure(1, weight=4)
+        for i in range(2):
+            govde.columnconfigure(i, weight=3 + i)
         govde.rowconfigure(0, weight=1)
         self.tablo = ttk.Treeview(govde, columns=("ad", "tur"), show="headings", selectmode="browse")
         for kolon, baslik, genislik in (("ad", "Proje", 165), ("tur", "Atık türü", 95)):
@@ -162,6 +144,7 @@ class ProjelerSekmesi(ttk.Frame):
                              bg=PANEL, fg=METIN, insertbackground=KOYU, selectbackground=NEON, selectforeground=METIN, highlightbackground=NEON)
         self.detay.grid(row=1, column=0, sticky="nsew")
         self.detay.config(state="disabled")
+        self.detay.tag_configure("kalin", font=("Segoe UI", 10, "bold"), foreground=KOYU)
         alt = ttk.Frame(detay)
         alt.grid(row=2, column=0, sticky="e", pady=(8, 0))
         ttk.Label(alt, text="Adet:").pack(side="left", padx=(0, 4))
@@ -210,11 +193,9 @@ class ProjelerSekmesi(ttk.Frame):
         try:
             yeni_projeler = projeleri_yukle()
         except (OSError, ValueError) as hata:
-            messagebox.showerror("Veri hatası", f"projeler.json okunamadı:\n{hata}")
-            return
+            return messagebox.showerror("Veri hatası", f"projeler.json okunamadı:\n{hata}")
         if not yeni_projeler:
-            messagebox.showwarning("Veri hatası", "projeler.json boş veya geçersiz görünüyor.\nDosyayı kontrol edip tekrar deneyin.")
-            return
+            return messagebox.showwarning("Veri hatası", "projeler.json boş veya geçersiz görünüyor.\nDosyayı kontrol edip tekrar deneyin.")
         self.ana.projeler = yeni_projeler
         self.yenile()
         messagebox.showinfo("Yenilendi", f"{len(yeni_projeler)} proje yüklendi.")
@@ -222,9 +203,7 @@ class ProjelerSekmesi(ttk.Frame):
     def _secim_degisti(self, olay=None):
         """Tablodaki seçime göre detay panelini doldurur."""
         secim = self.tablo.selection()
-        if not secim:
-            return
-        proje = next((p for p in self.ana.projeler if p.kimlik == secim[0]), None)
+        proje = next((p for p in self.ana.projeler if p.kimlik == secim[0]), None) if secim else None
         if proje is None:
             return
         self.secili_proje = proje
@@ -235,8 +214,7 @@ class ProjelerSekmesi(ttk.Frame):
     def _detay_goster(self, proje):
         """Projenin araçlarını ve adımlarını detay alanına yazar."""
         self._metni_temizle()
-        for etiket, deger in (("Atık türü: ", f"{proje.tur}\n"), ("Süre: ", f"{proje.sure_dk} dakika\n"),
-                              ("Tahmini atık tasarrufu: ", f"{proje.atik_tasarrufu_g} gram\n\n"), ("Gerekli araçlar\n", None)):
+        for etiket, deger in (("Atık türü: ", f"{proje.tur}\n"), ("Süre: ", f"{proje.sure_dk} dakika\n"), ("Tahmini atık tasarrufu: ", f"{proje.atik_tasarrufu_g} gram\n\n"), ("Gerekli araçlar\n", None)):
             self._metin_yaz(etiket, kalin=True)
             if deger:
                 self._metin_yaz(deger)
@@ -250,7 +228,6 @@ class ProjelerSekmesi(ttk.Frame):
         """Salt okunur detay alanına metin ekler."""
         self.detay.config(state="normal")
         self.detay.insert("end", metin, "kalin" if kalin else "normal")
-        self.detay.tag_configure("kalin", font=("Segoe UI", 10, "bold"), foreground=KOYU)
         self.detay.config(state="disabled")
 
     def _metni_temizle(self):
@@ -266,8 +243,7 @@ class ProjelerSekmesi(ttk.Frame):
         try:
             adet = int(self.adet_kutusu.get())
         except ValueError:
-            messagebox.showwarning("Geçersiz adet", "Adet bir sayı olmalıdır.")
-            return
+            return messagebox.showwarning("Geçersiz adet", "Adet bir sayı olmalıdır.")
         self.ana.kayit_yap(self.secili_proje, adet)
         self.adet_kutusu.set(1)
 
@@ -282,18 +258,16 @@ class EklePenceresi(tk.Toplevel):
         self.resizable(False, False)
         self.configure(bg=ZEMIN)
         self.girisler = {}
-        for satir, (etiket, anahtar) in enumerate((("Ad", "ad"), ("Atık türü", "tur"), ("Süre (dk)", "sure_dk"),
-                                                    ("Tasarruf (g)", "atik_tasarrufu_g"))):
+        for satir, (etiket, anahtar) in enumerate((("Ad", "ad"), ("Atık türü", "tur"), ("Süre (dk)", "sure_dk"), ("Tasarruf (g)", "atik_tasarrufu_g"))):
             ttk.Label(self, text=etiket).grid(row=satir, column=0, sticky="w", padx=10, pady=4)
             giris = ttk.Entry(self, width=34)
             giris.grid(row=satir, column=1, padx=10, pady=4)
             self.girisler[anahtar] = giris
-        ttk.Label(self, text="Araçlar (virgülle)").grid(row=4, column=0, sticky="nw", padx=10, pady=4)
-        self.araclar = tk.Text(self, width=34, height=3, bg=PANEL, fg=METIN, insertbackground=KOYU, selectbackground=NEON, selectforeground=METIN)
-        self.araclar.grid(row=4, column=1, padx=10, pady=4)
-        ttk.Label(self, text="Adımlar (her satır bir adım)").grid(row=5, column=0, sticky="nw", padx=10, pady=4)
-        self.adimlar = tk.Text(self, width=34, height=7, bg=PANEL, fg=METIN, insertbackground=KOYU, selectbackground=NEON, selectforeground=METIN)
-        self.adimlar.grid(row=5, column=1, padx=10, pady=4)
+        for satir, (etiket, anahtar, yukseklik) in enumerate((("Araçlar (virgülle)", "araclar", 3), ("Adımlar (her satır bir adım)", "adimlar", 7)), start=4):
+            ttk.Label(self, text=etiket).grid(row=satir, column=0, sticky="nw", padx=10, pady=4)
+            kutu = tk.Text(self, width=34, height=yukseklik, bg=PANEL, fg=METIN, insertbackground=KOYU, selectbackground=NEON, selectforeground=METIN)
+            kutu.grid(row=satir, column=1, padx=10, pady=4)
+            setattr(self, anahtar, kutu)
         ttk.Button(self, text="Kaydet", command=self._kaydet).grid(row=6, column=0, columnspan=2, pady=10)
 
     def _kaydet(self):
@@ -304,21 +278,18 @@ class EklePenceresi(tk.Toplevel):
         while kimlik in kimlikler:
             kimlik += "x"
         try:
-            veri = {"kimlik": kimlik, "ad": self.girisler["ad"].get().strip(),
-                    "tur": self.girisler["tur"].get().strip(),
-                    "sure_dk": int(self.girisler["sure_dk"].get() or 0),
-                    "atik_tasarrufu_g": int(self.girisler["atik_tasarrufu_g"].get() or 0),
+            g = {k: v.get() for k, v in self.girisler.items()}
+            veri = {"kimlik": kimlik, "ad": g["ad"].strip(), "tur": g["tur"].strip(),
+                    "sure_dk": int(g["sure_dk"] or 0), "atik_tasarrufu_g": int(g["atik_tasarrufu_g"] or 0),
                     "araclar": [a.strip() for a in self.araclar.get("1.0", "end").split(",") if a.strip()],
                     "adimlar": [s.strip() for s in self.adimlar.get("1.0", "end").splitlines() if s.strip()]}
             if not veri["ad"] or not veri["tur"]:
                 raise ValueError("Ad ve atık türü zorunludur.")
             proje = Proje(veri)
         except (ValueError, TypeError) as hata:
-            messagebox.showwarning("Form hatası", f"Bilgileri kontrol et:\n{hata}")
-            return
+            return messagebox.showwarning("Form hatası", f"Bilgileri kontrol et:\n{hata}")
         if not proje_ekle(proje.sozluk()):
-            messagebox.showerror("Dosya hatası", "projeler.json yazılamadı.")
-            return
+            return messagebox.showerror("Dosya hatası", "projeler.json yazılamadı.")
         projeler.append(proje)
         self.sekme.yenile()
         messagebox.showinfo("Eklendi", f"'{proje.ad}' projelere eklendi.")
