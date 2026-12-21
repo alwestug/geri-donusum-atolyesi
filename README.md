@@ -53,7 +53,7 @@ Windows'ta `Calistir.bat` dosyasına çift tıklamak da yeterlidir.
 - **VS Code'da F5 / Run çalışmıyor** → `Ctrl+Shift+P` → `Python: Select
   Interpreter` → `...\pythoncore-3.14-64\python.exe` seçin. (`.vscode/launch.json`
   hazır gelir.)
-- **Uygulama hiç açılmıyor** → Masaüstündeki `1 - Geri Donusum Uygulamasi`
+- **Uygulama hiç açılmıyor** → Masaüstündeki `2 - Geri Donusum Uygulamasi`
   kısayolunu kullanın; hata varsa konsol penceresi açık kalır.
 - **`projeler.json` bozuk** → uygulama açılışta uyarı verir; **Verileri Yenile**
   hangi satırda hata olduğunu söyler. `Ctrl+Z` ile geri alabilirsiniz.
@@ -125,7 +125,7 @@ Hatalı/eksik girişte uyarı çıkar, dosyaya hiçbir şey yazılmaz.
 ### Dosyadan düzenleme (alternatif)
 
 1. `data/projeler.json` dosyasını VS Code'da aç (Masaüstündeki
-   **`2 - Kod Paneli (VS Code)`** kısayoluyla proje klasörünü açıp `data`
+   **`3 - Kod Paneli (VS Code)`** kısayoluyla proje klasörünü açıp `data`
    klasöründen dosyaya tıkla) veya dosyayı GitHub'da düzenle.
 2. **Ekleme:** Bir kaydı kopyala (`{ ... },`), yapıştır ve alanları değiştir.
    **Güncelleme:** Metni değiştir. **Silme:** Kaydın `{ ... }` bloğunu tamamen
