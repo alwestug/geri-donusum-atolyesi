@@ -22,14 +22,9 @@ def proje_filtrele(projeler, tur=TUMU, arama=""):
     return sonuclar
 
 
-def sureye_gore_sirala(projeler):
-    """Projeleri kısa süreden uzuna doğru sıralar."""
-    return sorted(projeler, key=lambda p: p.sure_dk)
-
-
 def oneri_getir(projeler, tur, limit=5):
-    """Seçilen atık türü için en kısa süreli önerileri döndürür."""
-    return sureye_gore_sirala([p for p in projeler if p.tur == tur])[:limit]
+    """Seçilen atık türü için önerileri döndürür."""
+    return [p for p in projeler if p.tur == tur][:limit]
 
 
 def toplam_tasarruf_g(kayitlar):

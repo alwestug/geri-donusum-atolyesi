@@ -36,7 +36,6 @@ classDiagram
         +String kimlik
         +String ad
         +String tur
-        +int sure_dk
         +int atik_tasarrufu_g
         +List~str~ araclar
         +List~str~ adimlar

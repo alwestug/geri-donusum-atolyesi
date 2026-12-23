@@ -13,7 +13,7 @@ bilmiyor ve atıklar çöpe gidiyor.
 ## Çözüm
 
 Program, seçilen atık türüne göre **evde yapılabilir projeler** önerir; her
-projenin gerekli araçlarını, yapım adımlarını, süresini ve tahmini atık
+projenin gerekli araçlarını, yapım adımlarını ve tahmini atık
 tasarrufunu gösterir. Kullanıcı bir projeyi yaptığında tek düğmeyle kaydeder;
 program toplam tasarrufu kilogram cinsinden raporlar.
 
@@ -27,7 +27,6 @@ program toplam tasarrufu kilogram cinsinden raporlar.
 - Arayüzdeki **+ Proje Ekle** düğmesi: form doldur → `data/projeler.json`'a
   kalıcı olarak eklenir (kod değiştirmeden yeni proje)
 - Atık türüne göre filtreleme ve anahtar kelimeyle arama
-- Süreye göre sıralı öneri
 - "Yaptım" kayıtları (masaüstündeki `recycle-ai\kayitlar.json` dosyasına
   yazılır) ve toplam tasarruf hesabı
 - Hatalı girdi ve bozuk dosyada çökmeyen `try/except` yönetimi
@@ -119,7 +118,7 @@ program çökmez.
 ### Arayüzden ekleme (en kolay yol)
 
 **Projeler** sekmesindeki **+ Proje Ekle** düğmesine bas; açılan formda Ad,
-Atık türü, Süre (dk), Tasarruf (g) alanlarını doldur;
+Atık türü, Tasarruf (g) alanlarını doldur;
 Araçları virgülle ayır, Adımları her satıra bir adım gelecek şekilde yaz.
 **Kaydet**'e basınca proje hem listeye eklenir hem `data/projeler.json`
 dosyasına kalıcı olarak yazılır (`kimlik` otomatik üretilir, ör. `proje-13`).
@@ -144,7 +143,6 @@ Hatalı/eksik girişte uyarı çıkar, dosyaya hiçbir şey yazılmaz.
 | `kimlik` | Evet | Benzersiz, boşluksuz, Türkçe karaktersiz (ör. `cam-saksi`) |
 | `ad` | Evet | Listede görünen başlık |
 | `tur` | Evet | Atık türü; yeni bir tür yazarsan filtre listesine eklenir |
-| `sure_dk` | Hayır | Tahmini süre, dakika (tam sayı) |
 | `atik_tasarrufu_g` | Hayır | Tahmini atık tasarrufu, gram (tam sayı) |
 | `araclar` | Hayır | Gerekli araçların listesi |
 | `adimlar` | Hayır | Yapılış adımları (sırayla) |
@@ -156,7 +154,6 @@ Hatalı/eksik girişte uyarı çıkar, dosyaya hiçbir şey yazılmaz.
   "kimlik": "cam-saksi",
   "ad": "Cam Kavanozdan Saksı",
   "tur": "Cam Kavanoz",
-  "sure_dk": 10,
   "atik_tasarrufu_g": 300,
   "araclar": ["Toprak", "Matkap"],
   "adimlar": ["Kavanozu yıka.", "Dibine drenaj deliği aç.", "Toprağı doldur."]

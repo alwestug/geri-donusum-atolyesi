@@ -8,18 +8,18 @@ class Proje:
 
     def __init__(self, veri):
         self.kimlik, self.ad, self.tur = str(veri["kimlik"]), str(veri["ad"]), str(veri["tur"])
-        self.sure_dk, self.atik_tasarrufu_g = int(veri.get("sure_dk", 0)), int(veri.get("atik_tasarrufu_g", 0))
+        self.atik_tasarrufu_g = int(veri.get("atik_tasarrufu_g", 0))
         self.araclar = [str(a) for a in veri.get("araclar", [])]
         self.adimlar = [str(a) for a in veri.get("adimlar", [])]
 
     def ozet(self):
         """Tek satırlık kısa tanıtım döndürür."""
-        return f"{self.ad} | {self.tur} | {self.sure_dk} dk | {self.atik_tasarrufu_g} g"
+        return f"{self.ad} | {self.tur} | {self.atik_tasarrufu_g} g"
 
     def sozluk(self):
         """Projeyi JSON'a yazılabilir sözlüğe çevirir."""
         return {"kimlik": self.kimlik, "ad": self.ad, "tur": self.tur,
-                "sure_dk": self.sure_dk, "atik_tasarrufu_g": self.atik_tasarrufu_g,
+                "atik_tasarrufu_g": self.atik_tasarrufu_g,
                 "araclar": self.araclar, "adimlar": self.adimlar}
 
     def __str__(self):

@@ -3,7 +3,6 @@
     "kimlik": "pet-saksi",
     "ad": "PET Şişeden Saksı",
     "tur": "PET Şişe",
-    "sure_dk": 10,
     "atik_tasarrufu_g": 25,
     "araclar": ["Maket bıçağı", "Makas", "Saksı toprağı", "Fide veya tohum"],
     "adimlar": [
@@ -19,7 +18,6 @@
     "kimlik": "pet-kalemlik",
     "ad": "PET Şişeden Kalemlik",
     "tur": "PET Şişe",
-    "sure_dk": 8,
     "atik_tasarrufu_g": 22,
     "araclar": ["Maket bıçağı", "Makas", "Zımpara", "Renkli bant veya boya"],
     "adimlar": [
@@ -34,7 +32,6 @@
     "kimlik": "pet-kus-yemligi",
     "ad": "PET Şişeden Kuş Yemliği",
     "tur": "PET Şişe",
-    "sure_dk": 20,
     "atik_tasarrufu_g": 30,
     "araclar": ["Maket bıçağı", "Makas", "İnce tel veya ip", "Kuş yemi"],
     "adimlar": [
@@ -49,7 +46,6 @@
     "kimlik": "pet-damla-sulama",
     "ad": "PET Şişeden Damla Sulama",
     "tur": "PET Şişe",
-    "sure_dk": 5,
     "atik_tasarrufu_g": 25,
     "araclar": ["İğne veya çivi", "Su"],
     "adimlar": [
@@ -63,7 +59,6 @@
     "kimlik": "damacana-cop-kovasi",
     "ad": "Damacanadan Çöp Kovası",
     "tur": "Damacana",
-    "sure_dk": 25,
     "atik_tasarrufu_g": 200,
     "araclar": ["Maket bıçağı", "Zımpara", "Poşet", "İsteğe bağlı boya"],
     "adimlar": [
@@ -78,7 +73,6 @@
     "kimlik": "damacana-kumbara",
     "ad": "Damacanadan Geri Dönüşüm Kumbarası",
     "tur": "Damacana",
-    "sure_dk": 15,
     "atik_tasarrufu_g": 150,
     "araclar": ["Maket bıçağı", "Silikon tabancası", "Renkli kağıt"],
     "adimlar": [
@@ -93,7 +87,6 @@
     "kimlik": "cam-baharatlik",
     "ad": "Cam Kavanozdan Baharatlık",
     "tur": "Cam Kavanoz",
-    "sure_dk": 10,
     "atik_tasarrufu_g": 300,
     "araclar": ["Kavanoz kapağı", "Çivi ve çekiç", "Etiket"],
     "adimlar": [
@@ -107,7 +100,6 @@
     "kimlik": "cam-mumluk",
     "ad": "Cam Kavanozdan Mumluk",
     "tur": "Cam Kavanoz",
-    "sure_dk": 20,
     "atik_tasarrufu_g": 280,
     "araclar": ["Mum veya mum artığı", "Fitil", "Su banyosu tenceresi"],
     "adimlar": [
@@ -122,7 +114,6 @@
     "kimlik": "teneke-kalemlik",
     "ad": "Teneke Kutudan Kalemlik",
     "tur": "Teneke Kutu",
-    "sure_dk": 15,
     "atik_tasarrufu_g": 50,
     "araclar": ["Zımpara", "Boya", "Kalın eldiven", "Karton"],
     "adimlar": [
@@ -136,7 +127,6 @@
     "kimlik": "lastik-saksi",
     "ad": "Eski Lastikten Bahçe Saksısı",
     "tur": "Lastik",
-    "sure_dk": 40,
     "atik_tasarrufu_g": 7000,
     "araclar": ["Matkap", "Toprak", "Kürek", "Boya"],
     "adimlar": [
@@ -151,7 +141,6 @@
     "kimlik": "bidon-posetlik",
     "ad": "5 Litre Bidondan Poşetlik",
     "tur": "Plastik Bidon",
-    "sure_dk": 15,
     "atik_tasarrufu_g": 90,
     "araclar": ["Maket bıçağı", "Zımpara", "Vida veya çift taraflı bant"],
     "adimlar": [
@@ -166,7 +155,6 @@
     "kimlik": "gazete-saksi",
     "ad": "Gazeteden Kağıt Saksı",
     "tur": "Kağıt",
-    "sure_dk": 5,
     "atik_tasarrufu_g": 15,
     "araclar": ["Gazete veya dergi sayfası", "Makas", "Toprak"],
     "adimlar": [

@@ -214,7 +214,7 @@ class ProjelerSekmesi(ttk.Frame):
     def _detay_goster(self, proje):
         """Projenin araçlarını ve adımlarını detay alanına yazar."""
         self._metni_temizle()
-        for etiket, deger in (("Atık türü: ", f"{proje.tur}\n"), ("Süre: ", f"{proje.sure_dk} dakika\n"), ("Tahmini atık tasarrufu: ", f"{proje.atik_tasarrufu_g} gram\n\n"), ("Gerekli araçlar\n", None)):
+        for etiket, deger in (("Atık türü: ", f"{proje.tur}\n"), ("Tahmini atık tasarrufu: ", f"{proje.atik_tasarrufu_g} gram\n\n"), ("Gerekli araçlar\n", None)):
             self._metin_yaz(etiket, kalin=True)
             if deger:
                 self._metin_yaz(deger)
@@ -258,17 +258,17 @@ class EklePenceresi(tk.Toplevel):
         self.resizable(False, False)
         self.configure(bg=ZEMIN)
         self.girisler = {}
-        for satir, (etiket, anahtar) in enumerate((("Ad", "ad"), ("Atık türü", "tur"), ("Süre (dk)", "sure_dk"), ("Tasarruf (g)", "atik_tasarrufu_g"))):
+        for satir, (etiket, anahtar) in enumerate((("Ad", "ad"), ("Atık türü", "tur"), ("Tasarruf (g)", "atik_tasarrufu_g"))):
             ttk.Label(self, text=etiket).grid(row=satir, column=0, sticky="w", padx=10, pady=4)
             giris = ttk.Entry(self, width=34)
             giris.grid(row=satir, column=1, padx=10, pady=4)
             self.girisler[anahtar] = giris
-        for satir, (etiket, anahtar, yukseklik) in enumerate((("Araçlar (virgülle)", "araclar", 3), ("Adımlar (her satır bir adım)", "adimlar", 7)), start=4):
+        for satir, (etiket, anahtar, yukseklik) in enumerate((("Araçlar (virgülle)", "araclar", 3), ("Adımlar (her satır bir adım)", "adimlar", 7)), start=3):
             ttk.Label(self, text=etiket).grid(row=satir, column=0, sticky="nw", padx=10, pady=4)
             kutu = tk.Text(self, width=34, height=yukseklik, bg=PANEL, fg=METIN, insertbackground=KOYU, selectbackground=NEON, selectforeground=METIN)
             kutu.grid(row=satir, column=1, padx=10, pady=4)
             setattr(self, anahtar, kutu)
-        ttk.Button(self, text="Kaydet", command=self._kaydet).grid(row=6, column=0, columnspan=2, pady=10)
+        ttk.Button(self, text="Kaydet", command=self._kaydet).grid(row=5, column=0, columnspan=2, pady=10)
 
     def _kaydet(self):
         """Formdaki bilgileri doğrulayıp projeler.json dosyasına yazar."""
@@ -280,7 +280,7 @@ class EklePenceresi(tk.Toplevel):
         try:
             g = {k: v.get() for k, v in self.girisler.items()}
             veri = {"kimlik": kimlik, "ad": g["ad"].strip(), "tur": g["tur"].strip(),
-                    "sure_dk": int(g["sure_dk"] or 0), "atik_tasarrufu_g": int(g["atik_tasarrufu_g"] or 0),
+                    "atik_tasarrufu_g": int(g["atik_tasarrufu_g"] or 0),
                     "araclar": [a.strip() for a in self.araclar.get("1.0", "end").split(",") if a.strip()],
                     "adimlar": [s.strip() for s in self.adimlar.get("1.0", "end").splitlines() if s.strip()]}
             if not veri["ad"] or not veri["tur"]:
